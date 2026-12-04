@@ -80,7 +80,11 @@ variables = [
     "SUN_INT_HORIZ",
     "PRECIP_QUANTITY",
     "TEMP_MIN",
+    "ALTITUDE",  # extract_altitude_CLIMATE_GRID.py
+    "SURFACE_PRESSURE",  # convert_pressure_CLIMATE_GRID.py
 ]
+# drop duplicates, keep order
+variables = list(dict.fromkeys(variables))
 
 # create regrid folder
 directory_grid = str(directory) + "/regridded/" + gridname + "/"
@@ -98,8 +102,8 @@ for f in files:
 
 for variable in variables:
     files = list(
-        directory.glob("*" + variable + "*.nc")
-    )  # Select all the netCDF files for the variable in the directory
+        directory.glob(variable + "_" + dataset + "_*.nc")
+    )  # Select the netCDF files of this variable only (e.g. PRESSURE must not match SURFACE_PRESSURE)
 
     for file in files:
 
